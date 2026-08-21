@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="./src/assets/sg_logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- Title Tag -->
+    <title>Success Gurung | Certified Fitness Trainer & Developer</title>
+
+    <!-- Meta Description -->
+    <meta name="description" content="Portfolio of Success Gurung — a certified personal fitness trainer and developer. Strength coaching, nutrition programming, and web/software development, in one place." />
+
+    <!-- Additional SEO keywords and social graphs -->
+    <meta name="keywords" content="Success Gurung, Certified Fitness Trainer, Personal Trainer, Developer, Web Developer, Nutrition Coach, Kathmandu, Nepal" />
+    <meta name="author" content="Success Gurung" />
+    <meta name="robots" content="index, follow" />
+    <!-- Replace with your real deployed domain -->
+    <link rel="canonical" href="https://successgrg.com/" />
+
+    <!-- Open Graph (Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Success Gurung | Certified Fitness Trainer & Developer" />
+    <meta property="og:description" content="Strength coaching meets clean code. Explore training packages, IT services, and case studies from Success Gurung." />
+    <meta property="og:site_name" content="Success Gurung Portfolio" />
+    <meta property="og:url" content="https://successgrg.com/" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Success Gurung | Certified Fitness Trainer & Developer" />
+    <meta name="twitter:description" content="Strength coaching meets clean code — training packages, IT services, and case studies." />
+
+    <!-- Structured data for SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Success Gurung",
+        "jobTitle": ["Certified Fitness Trainer", "Developer"],
+        "url": "https://successgrg.com/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kathmandu",
+          "addressCountry": "NP"
+        },
+        "sameAs": [
+          "https://instagram.com/successgrg",
+          "https://github.com/successgrg",
+          "https://linkedin.com/in/successgrg"
+        ]
+      }
+    </script>
+
+    <!-- Set theme before paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = stored || (prefersLight ? 'light' : 'dark');
+          if (theme === 'light') {
+            document.documentElement.classList.add('light');
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
