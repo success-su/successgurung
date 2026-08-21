@@ -8,12 +8,15 @@ import bmiForm from '../assets/bmi.png';
 import bmiResult from '../assets/bmi_cal.png';
 import whrForm from '../assets/whr.png';
 import whrResult from '../assets/whr_cal.png';
+import movemetricHero from '../assets/movemetric_1.png';
+import movemetricHowItWorks from '../assets/movemetric_2.png';
 
 // Placeholder case studies — swap title/description/tags/links/thumbnail for real work.
 const projects = [
   {
     title: 'BMI & WHR Calculator',
     date: 'Aug 2026',
+    summary: 'Calculates Body Mass Index and Waist-to-Hip Ratio with animated gauge results instantly.',
     description:
       'A health app that calculates Body Mass Index and Waist-to-Hip Ratio from user inputs, with animated gauge results and risk-level readouts.',
     tags: ['React Native', 'JavaScript', 'Tailwind CSS'],
@@ -25,6 +28,7 @@ const projects = [
   },
   {
     title: 'FlexLog: Gym Workout Tracker',
+    summary: 'Logs exercises, estimates one-rep max, and charts workout consistency trends over time.',
     description:
       'A React single-page app to log exercises, estimate 1-rep max dynamically, and chart workout consistency over time.',
     tags: ['React', 'Tailwind CSS', 'LocalStorage', 'Chart.js'],
@@ -32,21 +36,17 @@ const projects = [
     demo: '#',
   },
   {
-    title: 'Macro-Sync Chrome Extension',
+    title: 'MoveMetric',
+    summary: 'Tracks joint angles via webcam and grades each workout set\'s form automatically.',
     description:
-      'A Manifest V3 browser extension that maps nutrition entries from a food-tracking app and syncs them to a coach dashboard via the Sheets API.',
-    tags: ['JavaScript', 'Chrome API', 'Google Sheets API'],
-    github: 'https://github.com/successgrg/macro-sync-ext',
+      'A movement-tracking web app for trainers, PTs, and coaches — real-time webcam pose detection measures joint angles per rep, auto-detects reps, and grades each set A–F on depth, posture, and consistency, logging results per client over time.',
+    tags: ['React', 'Computer Vision', 'Supabase', 'Tailwind CSS'],
+    github: 'https://github.com/ankitagrg/MoveMetric',
     demo: '#',
+    image: movemetricHero,
+    gallery: [movemetricHero, movemetricHowItWorks],
   },
-  {
-    title: 'Gym-Sync API',
-    description:
-      'An open-source serverless GraphQL endpoint delivering details on 300+ exercises, target muscle groups, and alternative movements.',
-    tags: ['Node.js', 'GraphQL', 'Express', 'Vercel'],
-    github: 'https://github.com/successgrg/gym-sync-api',
-    demo: '#',
-  },
+
 ];
 
 // Hover-cycling thumbnail: shows `image` by default and, while hovered,
@@ -84,21 +84,28 @@ function ProjectThumbnail({ project, seed }) {
       onMouseLeave={stopCycling}
     >
       {project.image ? (
-        // Phone-shaped screenshots keep full content visible (nothing
-        // cropped) but are framed like a device card — rounded, bordered,
-        // shadowed — so they read as a placed screenshot, not a stretched fit.
-        <div className="absolute inset-0 flex items-center justify-center p-3">
+        project.portrait ? (
+          // Phone-shaped screenshots keep full content visible (nothing
+          // cropped) but are framed like a device card — rounded, bordered,
+          // shadowed — so they read as a placed screenshot, not a stretched fit.
+          <div className="absolute inset-0 flex items-center justify-center p-3">
+            <img
+              key={activeImage}
+              src={activeImage}
+              alt={`Screenshot of ${project.title}`}
+              className="transition-transform duration-500 ease-out group-hover:scale-105 animate-fadeIn h-full w-auto max-w-full object-contain rounded-lg border border-(--border) shadow-[0_10px_24px_-10px_var(--shadow)]"
+            />
+          </div>
+        ) : (
+          // Landscape screenshots fill the full card edge-to-edge, cropped
+          // to the thumbnail's aspect ratio like a real preview image.
           <img
             key={activeImage}
             src={activeImage}
             alt={`Screenshot of ${project.title}`}
-            className={`transition-transform duration-500 ease-out group-hover:scale-105 animate-fadeIn ${
-              project.portrait
-                ? 'h-full w-auto max-w-full object-contain rounded-lg border border-(--border) shadow-[0_10px_24px_-10px_var(--shadow)]'
-                : 'w-full h-full object-contain'
-            }`}
+            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 animate-fadeIn"
           />
-        </div>
+        )
       ) : (
         <div className="absolute inset-0 opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 ease-out">
           <ProjectThumb seed={seed} />
@@ -156,13 +163,23 @@ function ProjectModal({ project, onClose }) {
         </button>
 
         {project.image && (
-          <div className="max-h-[60vh] overflow-hidden border-b border-(--border) bg-(--surface-2) flex items-center justify-center p-6">
-            <img
-              src={project.image}
-              alt={`Screenshot of ${project.title}`}
-              className="max-h-[52vh] w-auto max-w-full object-contain rounded-xl border border-(--border) shadow-[0_16px_32px_-12px_var(--shadow)]"
-            />
-          </div>
+          project.portrait ? (
+            <div className="max-h-[60vh] overflow-hidden border-b border-(--border) bg-(--surface-2) flex items-center justify-center p-6">
+              <img
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                className="max-h-[52vh] w-auto max-w-full object-contain rounded-xl border border-(--border) shadow-[0_16px_32px_-12px_var(--shadow)]"
+              />
+            </div>
+          ) : (
+            <div className="max-h-[60vh] aspect-video overflow-hidden border-b border-(--border) bg-(--surface-2)">
+              <img
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          )
         )}
 
         <div className="p-6 sm:p-8">
@@ -189,16 +206,6 @@ function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="flex items-center gap-5 mt-8 pt-6 border-t border-(--border)">
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-(--ink) hover:text-(--ink-strong) transition-colors flex items-center gap-1.5"
-              aria-label="Visit live project"
-            >
-              <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              Live Demo
-            </a>
             <a
               href={project.github}
               target="_blank"
@@ -239,30 +246,10 @@ export default function Projects() {
               <div className="p-6 flex flex-col flex-1">
                 <h3 className="text-base font-semibold text-(--ink-strong) mb-2">{project.title}</h3>
                 <p className="text-xs text-(--muted) leading-relaxed font-light mb-6 flex-1">
-                  {project.description}
+                  {project.summary}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[9px] font-mono text-(--muted) bg-(--bg)/40 border border-(--border) px-2 py-0.5 rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between pt-4 border-t border-(--border)">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-(--muted) hover:text-(--ink-strong) transition-colors flex items-center gap-1.5"
-                  >
-                    <GithubIcon className="w-4 h-4" aria-hidden="true" />
-                    Source
-                  </a>
+                <div className="flex items-center justify-end pt-4 border-t border-(--border)">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
