@@ -1,0 +1,126 @@
+import { useState, useCallback } from 'react';
+import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import Reveal from './Reveal';
+
+// Placeholder testimonials — swap in real client / colleague quotes.
+const testimonials = [
+  {
+    name: 'Rohan Shrestha',
+    role: 'Software Engineer',
+    achievement: 'Lost 12kg & Built Strength',
+    quote:
+      "Success's scientific approach to coaching is incredible. He calculated exactly what my caloric requirements were, and the habit systems he set up helped me stick to the plan even during intense sprints at work.",
+    rating: 5,
+  },
+  {
+    name: 'Alisha Thapa',
+    role: 'Business Analyst',
+    achievement: 'Body Recomposition & Energy',
+    quote:
+      'As someone who sits at a desk for 9 hours a day, I had bad posture and low energy. Success customized my mobility routine and strength progressions. The results have been life-changing.',
+    rating: 5,
+  },
+  {
+    name: 'David Low',
+    role: 'IT Student',
+    achievement: 'Gained 6kg Lean Muscle',
+    quote:
+      'Success understands busy schedules. He structured my training around my exams, and his nutrition plan was flexible and easy to execute. Highly recommended.',
+    rating: 5,
+  },
+  {
+    name: 'Priya Nair',
+    role: 'Product Manager',
+    achievement: 'Shipped Internal Dashboard',
+    quote:
+      'Beyond training, Success built our team a lightweight ops dashboard in a week. Clean, fast, and exactly what we asked for — with none of the usual back-and-forth.',
+    rating: 5,
+  },
+];
+
+export default function Testimonials() {
+  const [index, setIndex] = useState(0);
+
+  const goTo = useCallback((i) => {
+    setIndex((i + testimonials.length) % testimonials.length);
+  }, []);
+
+  const current = testimonials[index];
+
+  return (
+    <section id="testimonials" className="py-20 border-t border-(--border) relative">
+      <div className="max-w-4xl mx-auto px-6">
+        <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">Testimonials</h2>
+          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">What People Say</p>
+        </Reveal>
+
+        <Reveal
+          as="div"
+          className="relative p-8 sm:p-10 rounded-2xl glass-card text-left"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client and collaborator testimonials"
+        >
+          <Quote className="absolute top-8 right-8 w-12 h-12 stroke-[1.5] text-(--border-strong)" aria-hidden="true" />
+
+          <div aria-live="polite">
+            <div className="flex gap-1 text-(--ink) mb-6" aria-label={`${current.rating} out of 5 stars`}>
+              {Array.from({ length: current.rating }).map((_, i) => (
+                <Star key={i} className="w-4 h-4 fill-current" aria-hidden="true" />
+              ))}
+            </div>
+
+            <p className="text-base sm:text-lg text-(--ink) italic mb-8 leading-relaxed font-light max-w-2xl relative z-10">
+              &ldquo;{current.quote}&rdquo;
+            </p>
+
+            <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-(--border)">
+              <div>
+                <h4 className="text-sm font-semibold text-(--ink-strong)">{current.name}</h4>
+                <p className="text-xs text-(--muted)">{current.role}</p>
+              </div>
+              <span className="text-[10px] font-mono font-bold text-(--ink) px-2 py-0.5 rounded border border-(--border)">
+                {current.achievement}
+              </span>
+            </div>
+          </div>
+
+          {/* Controls */}
+          <div className="flex items-center justify-between mt-8">
+            <button
+              onClick={() => goTo(index - 1)}
+              aria-label="Previous testimonial"
+              className="w-9 h-9 rounded-full border border-(--border) flex items-center justify-center text-(--ink) hover:border-(--border-strong) hover:bg-(--surface) transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <div className="flex gap-2" role="tablist" aria-label="Choose testimonial">
+              {testimonials.map((t, i) => (
+                <button
+                  key={t.name}
+                  role="tab"
+                  aria-selected={i === index}
+                  aria-label={`Testimonial from ${t.name}`}
+                  onClick={() => goTo(i)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    i === index ? 'w-6 bg-(--ink)' : 'w-2 bg-(--border-strong) hover:bg-(--muted)'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={() => goTo(index + 1)}
+              aria-label="Next testimonial"
+              className="w-9 h-9 rounded-full border border-(--border) flex items-center justify-center text-(--ink) hover:border-(--border-strong) hover:bg-(--surface) transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
