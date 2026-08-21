@@ -17,7 +17,7 @@ function scrollToSection(id) {
 }
 
 const stats = [
-  { icon: Dumbbell, value: '50+', label: 'Clients' },
+  { icon: Dumbbell, value: '25+', label: 'Clients' },
   { icon: Code2, value: '3+', label: 'Years' },
   { icon: Star, value: '100%', label: 'Dedication' },
 ];
@@ -73,9 +73,12 @@ export default function Hero() {
         </div>
 
         {/* Stats Grid */}
-        <Reveal as="div" className="grid grid-cols-3 gap-y-8 gap-x-6 pt-10 border-t border-(--border)">
+        <Reveal
+          as="div"
+          className="flex flex-wrap justify-center items-start gap-x-10 sm:gap-x-14 gap-y-8 pt-10 border-t border-(--border)"
+        >
           {stats.map((stat, i) => (
-            <div key={i} className="text-center px-2">
+            <div key={i} className="text-center px-3">
               <div className="flex justify-center items-center h-5 mb-2 text-(--ink)" aria-hidden="true">
                 <stat.icon className="w-5 h-5" />
               </div>
