@@ -4,7 +4,7 @@ import { getCurrentTheme, setTheme } from '../lib/theme';
 
 export default function ThemeToggle({ className = '' }) {
   const [theme, setThemeState] = useState(() =>
-    typeof document === 'undefined' ? 'dark' : getCurrentTheme()
+    typeof document === 'undefined' ? 'light' : getCurrentTheme()
   );
 
   const toggle = () => {
