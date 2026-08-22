@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/png" href="./src/assets/sg_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="dark light" />
 
     <!-- Title Tag -->
@@ -62,11 +62,11 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = stored || (prefersLight ? 'light' : 'dark');
-          if (theme === 'light') {
+          var theme = stored || 'light';
+          if (theme === 'dark') {
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0a0a0a');
+          } else {
             document.documentElement.classList.add('light');
-            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
           }
         } catch (e) {}
       })();
