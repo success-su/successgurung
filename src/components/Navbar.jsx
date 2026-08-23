@@ -88,7 +88,7 @@ export default function Navbar() {
             onClick={() => handleNavClick('contact')}
             className="px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border border-(--border-strong) text-(--ink) hover:bg-(--ink) hover:text-(--bg) transition-all duration-300 cursor-pointer"
           >
-            Work With Me
+            Train With Me
           </button>
 
           <ThemeToggle />
@@ -134,7 +134,7 @@ export default function Navbar() {
             onClick={() => handleNavClick('contact')}
             className="w-full py-3 text-center text-sm font-semibold uppercase tracking-wider rounded-lg bg-(--ink) text-(--bg) hover:opacity-90 transition-opacity cursor-pointer"
           >
-            Work With Me
+            Train With Me
           </button>
         </div>
       )}

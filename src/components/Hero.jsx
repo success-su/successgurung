@@ -35,7 +35,7 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-(--ink) opacity-60" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-(--ink)" />
           </span>
-          <span>Open for Personal Training & Tech Collabs</span>
+          <span>Open for Personal Training & Coaching</span>
         </div>
 
         {/* Headline */}
@@ -43,15 +43,22 @@ export default function Hero() {
           className="font-bold tracking-tight uppercase text-(--ink-strong) mb-6 leading-[1.1] whitespace-nowrap"
           style={{ fontSize: 'clamp(0.65rem, 4.2vw, 2.5rem)' }}
         >
-          Performance. Discipline. Innovation.
+          Performance. Discipline. Results.
         </h1>
 
         {/* Description */}
-        <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0 leading-relaxed sm:leading-loose font-light">
-          Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong> — a{' '}
-          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer and a Developer</strong>. I
-          optimize human physical performance and build reliable software systems, applying the same
-          discipline to both.
+        <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-xl sm:max-w-2xl mx-auto mb-3 px-2 sm:px-0 leading-relaxed sm:leading-loose font-light">
+          Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
+          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong> helping
+          individuals build strength, improve fitness, and develop the discipline needed for lasting
+          results.
+        </p>
+        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm sm:text-base italic tracking-wide text-(--ink-strong) font-medium max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0">
+          <span>Train with purpose.</span>
+          <span className="text-(--muted) not-italic" aria-hidden="true">&middot;</span>
+          <span>Stay consistent.</span>
+          <span className="text-(--muted) not-italic" aria-hidden="true">&middot;</span>
+          <span>Become the strongest version of yourself.</span>
         </p>
 
         {/* CTA Buttons */}
@@ -60,15 +67,15 @@ export default function Hero() {
             onClick={() => scrollToSection('contact')}
             className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-(--ink) text-(--bg) hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
           >
-            Start Your Fitness Journey
+            Start Your Journey
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
           </button>
 
           <button
-            onClick={() => scrollToSection('projects')}
+            onClick={() => scrollToSection('services')}
             className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold border border-(--border-strong) bg-(--surface)/50 hover:bg-(--surface) text-(--ink-strong) hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
           >
-            Explore Tech Projects
+            Explore My Programs
           </button>
         </div>
 
