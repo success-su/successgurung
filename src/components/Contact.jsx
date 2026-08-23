@@ -19,22 +19,34 @@ export default function Contact() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(false);
 
-    // Placeholder submit — wire this up to your form backend / API of choice.
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('https://formspree.io/f/xkjwavqq', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(e.target),
+      });
+
+      if (!response.ok) throw new Error('Form submission failed');
+
       setIsSent(true);
       setFormData({ name: '', email: '', type: 'fitness', message: '' });
       setTimeout(() => setIsSent(false), 5000);
-    }, 1200);
+    } catch {
+      setError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -172,6 +184,7 @@ export default function Contact() {
                 <legend className="block text-xs font-mono uppercase tracking-wider text-(--muted) mb-2">
                   Inquiry Type
                 </legend>
+                <input type="hidden" name="type" value={formData.type} />
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { id: 'fitness', label: 'Fitness' },
@@ -209,6 +222,12 @@ export default function Contact() {
                   required
                 />
               </div>
+
+              {error && (
+                <p role="alert" className="text-sm text-red-500">
+                  Something went wrong sending your message. Please try again, or email successgrg.fit@gmail.com directly.
+                </p>
+              )}
 
               <button
                 type="submit"
