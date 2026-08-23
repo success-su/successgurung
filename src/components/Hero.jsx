@@ -78,7 +78,6 @@ export default function Hero() {
             Explore My Programs
           </button>
         </div>
-
         {/* Stats Grid */}
         <Reveal
           as="div"
