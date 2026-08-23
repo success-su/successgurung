@@ -49,9 +49,10 @@ export default function Hero() {
         {/* Description */}
         <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-xl sm:max-w-2xl mx-auto mb-3 px-2 sm:px-0 leading-relaxed sm:leading-loose font-light">
           Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
-          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong> helping
-          individuals build strength, improve fitness, and develop the discipline needed for lasting
-          results.
+          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong> and{' '}
+          <strong className="text-(--ink-strong) font-bold">Calisthenics Athlete</strong>, combining
+          structured coaching with bodyweight mastery to help individuals build strength, improve
+          fitness, and develop lasting discipline.
         </p>
         <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm sm:text-base italic tracking-wide text-(--ink-strong) font-medium max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0">
           <span>Train with purpose.</span>
