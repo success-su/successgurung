@@ -173,10 +173,9 @@ export default function Contact() {
                 <legend className="block text-xs font-mono uppercase tracking-wider text-(--muted) mb-2">
                   Inquiry Type
                 </legend>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {[
                     { id: 'fitness', label: 'Fitness' },
-                    { id: 'tech', label: 'Tech & IT' },
                     { id: 'other', label: 'General' },
                   ].map((t) => (
                     <button
