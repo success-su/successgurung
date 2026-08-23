@@ -191,7 +191,10 @@ export default function InteractiveTool() {
                 min="10"
                 max="90"
                 value={age}
-                onChange={(e) => setAge(Number(e.target.value))}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setAge(raw === '' ? '' : Number(raw));
+                }}
                 className="w-full py-2.5 px-4 rounded-xl bg-(--bg)/60 border border-(--border) text-(--ink-strong) text-sm focus:outline-none focus:border-(--border-strong)"
                 required
               />
