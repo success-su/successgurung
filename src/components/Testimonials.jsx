@@ -5,37 +5,34 @@ import Reveal from './Reveal';
 // Placeholder testimonials — swap in real client / colleague quotes.
 const testimonials = [
   {
-    name: 'Rohan Shrestha',
-    role: 'Software Engineer',
-    achievement: 'Lost 12kg & Built Strength',
+    name: 'Sudip Mahat',
+    achievement: 'Fat to Lean Muscle',
     quote:
-      "Success's scientific approach to coaching is incredible. He calculated exactly what my caloric requirements were, and the habit systems he set up helped me stick to the plan even during intense sprints at work.",
+      "I came in wanting to lose fat, but I walked away with the most muscle I've ever built. Success's scientific approach to coaching is incredible — he calculated exactly what my caloric requirements were, and the habit systems he set up helped me stick to the plan even during intense sprints at work.",
     rating: 5,
   },
   {
-    name: 'Alisha Thapa',
-    role: 'Business Analyst',
-    achievement: 'Body Recomposition & Energy',
+    name: 'Indra Thakuri',
+    achievement: 'Healthy Weight Gain',
     quote:
-      'As someone who sits at a desk for 9 hours a day, I had bad posture and low energy. Success customized my mobility routine and strength progressions. The results have been life-changing.',
+      "I'd struggled for years to put on weight the healthy way. Success built me a structured strength and nutrition plan that actually worked — steady, consistent gains without the bloated, sluggish feeling I used to get from just eating more.",
     rating: 5,
   },
   {
-    name: 'David Low',
-    role: 'IT Student',
-    achievement: 'Gained 6kg Lean Muscle',
+    name: 'Dipesh Oli',
+    achievement: 'Just Getting Started',
     quote:
-      'Success understands busy schedules. He structured my training around my exams, and his nutrition plan was flexible and easy to execute. Highly recommended.',
+      "I'm only a few weeks in, but Success has already set clear goals and a training plan I actually understand. The coaching is structured and personal from day one — excited to see where this journey goes.",
     rating: 5,
   },
   {
-    name: 'Priya Nair',
-    role: 'Product Manager',
-    achievement: 'Shipped Internal Dashboard',
+    name: 'Ashim Gurung',
+    achievement: 'Motivation Back & Gaining Muscle',
     quote:
-      'Beyond training, Success built our team a lightweight ops dashboard in a week. Clean, fast, and exactly what we asked for — with none of the usual back-and-forth.',
+      "I'd completely lost my drive to train and my progress had stalled for months. Success got me back into a routine I actually look forward to, and with a proper training split and nutrition plan I'm finally putting on real muscle again.",
     rating: 5,
   },
+
 ];
 
 export default function Testimonials() {
