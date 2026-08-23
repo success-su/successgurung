@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { GithubIcon } from './icons';
 import ProjectThumb from './ProjectThumb';
 import Reveal from './Reveal';
@@ -10,12 +10,16 @@ import whrForm from '../assets/whr.png';
 import whrResult from '../assets/whr_cal.png';
 import movemetricHero from '../assets/movemetric_1.png';
 import movemetricHowItWorks from '../assets/movemetric_2.png';
+import movemetric3 from '../assets/movemetric_3.png';
+import movemetric4 from '../assets/movemetric_4.png';
+import flexLog1 from '../assets/Flexlog_1.png';
+import flexLog2 from '../assets/Flexlog_2.png';
+import flexLog3 from '../assets/Flexlog_3.png';
 
 // Placeholder case studies — swap title/description/tags/links/thumbnail for real work.
 const projects = [
   {
-    title: 'BMI & WHR Calculator',
-    date: 'Aug 2026',
+    title: 'BodyMetric: BMI & WHR Calculator',
     summary: 'Calculates Body Mass Index and Waist-to-Hip Ratio with animated gauge results instantly.',
     description:
       'A health app that calculates Body Mass Index and Waist-to-Hip Ratio from user inputs, with animated gauge results and risk-level readouts.',
@@ -32,8 +36,11 @@ const projects = [
     description:
       'A React single-page app to log exercises, estimate 1-rep max dynamically, and chart workout consistency over time.',
     tags: ['React', 'Tailwind CSS', 'LocalStorage', 'Chart.js'],
-    github: 'https://github.com/successgrg/flex-log',
+    github: 'https://github.com/success-su/FlexLog',
     demo: '#',
+    image: flexLog1,
+    gallery: [flexLog1, flexLog2, flexLog3],
+    portrait: true,
   },
   {
     title: 'MoveMetric',
@@ -44,7 +51,7 @@ const projects = [
     github: 'https://github.com/ankitagrg/MoveMetric',
     demo: '#',
     image: movemetricHero,
-    gallery: [movemetricHero, movemetricHowItWorks],
+    gallery: [movemetricHero, movemetricHowItWorks, movemetric3, movemetric4],
   },
 
 ];
@@ -77,9 +84,7 @@ function ProjectThumbnail({ project, seed }) {
 
   return (
     <div
-      className={`relative aspect-5/3 overflow-hidden border-b border-(--border) ${
-        project.image ? 'bg-(--surface-2)' : ''
-      }`}
+      className={`relative aspect-5/3 overflow-hidden ${project.image ? 'bg-(--bg-elevated)' : ''}`}
       onMouseEnter={startCycling}
       onMouseLeave={stopCycling}
     >
@@ -239,26 +244,30 @@ export default function Projects() {
               as="article"
               delay={(index % 4) + 1}
               key={project.title}
-              className="rounded-2xl border border-(--border) bg-(--surface)/40 overflow-hidden group flex flex-col hover:border-(--border-strong) transition-colors duration-300"
+              className="rounded-2xl border border-(--border) bg-(--bg-elevated) overflow-hidden group flex flex-col hover:border-(--border-strong) transition-colors duration-300"
             >
               <ProjectThumbnail project={project} seed={index} />
 
               <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-base font-semibold text-(--ink-strong) mb-2">{project.title}</h3>
+                <h3 className="text-base font-semibold text-(--ink-strong) mb-1 flex items-center gap-2">
+                  {project.emoji && <span aria-hidden="true">{project.emoji}</span>}
+                  {project.title}
+                </h3>
+                {project.date && (
+                  <p className="text-xs text-(--muted) font-mono mb-3">{project.date}</p>
+                )}
                 <p className="text-xs text-(--muted) leading-relaxed font-light mb-6 flex-1">
                   {project.summary}
                 </p>
 
-                <div className="flex items-center justify-end pt-4 border-t border-(--border)">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="text-xs text-(--ink) hover:text-(--ink-strong) transition-colors flex items-center gap-1.5"
-                  >
-                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    View Project
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="self-start text-xs font-medium text-(--ink) hover:text-(--ink-strong) transition-colors flex items-center gap-1.5 cursor-pointer"
+                >
+                  View Project
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
               </div>
             </Reveal>
           ))}
