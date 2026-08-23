@@ -14,13 +14,13 @@ const factCards = [
   },
   {
     icon: GraduationCap,
-    title: 'Developer',
-    body: 'Building and maintaining systems — from algorithms and databases to responsive interfaces.',
+    title: 'Certified Expertise',
+    body: 'Formally certified in fitness training, with ongoing education in exercise science and nutrition.',
   },
   {
     icon: Trophy,
     title: 'Consistency First',
-    body: 'Advocate of standard routines. Compounding gains build both strength and software.',
+    body: 'Advocate of standard routines. Compounding daily effort builds lasting strength and results.',
   },
 ];
 
@@ -32,27 +32,27 @@ export default function About() {
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">My Story</h2>
           <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">
-            Strength Meets Logic
+            Strength Meets Discipline
           </p>
         </Reveal>
 
-        {/* Narrative Grid: split fitness + tech */}
+        {/* Narrative Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
           <Reveal as="div" className="lg:col-span-7 space-y-5 sm:space-y-6 text-(--ink) text-sm sm:text-base leading-relaxed sm:leading-loose font-light">
-            <h3 className="text-xl sm:text-2xl font-semibold text-(--ink-strong)">Debugging Bodies. Optimizing Systems.</h3>
+            <h3 className="text-xl sm:text-2xl font-semibold text-(--ink-strong)">Building Stronger Bodies. Building Better Habits.</h3>
             <p>
-              I believe that the human body and software applications are not that different — both are
-              intricate, interconnected systems that require regular maintenance, optimal inputs, and
-              constant debugging to reach peak performance.
+              I believe the human body is an intricate, interconnected system — one that requires
+              regular maintenance, optimal inputs, and constant fine-tuning to reach peak performance.
             </p>
             <p>
               As a <strong className="text-(--ink-strong) font-medium">Certified Fitness Trainer</strong>,
               I help clients build physical resilience, clean up nutrition habits, and form lifetime
-              habits of discipline.
+              habits of discipline through personalized coaching and consistent programming.
             </p>
             <p>
-              As a <strong className="text-(--ink-strong) font-medium">Developer</strong>, I work
-              across database schemas, backend logic, and frontend interfaces.
+              Outside the gym, I also bring a background in{' '}
+              <strong className="text-(--ink-strong) font-medium">software development</strong> — a
+              discipline that sharpens the same analytical, detail-driven approach I bring to coaching.
             </p>
           </Reveal>
 
@@ -89,9 +89,8 @@ export default function About() {
             <Quote className="w-4 h-4 text-(--muted)/50 mb-2" aria-hidden="true" />
             <h4 className="text-xs uppercase tracking-widest font-mono text-(--muted) mb-2">My Core Philosophy</h4>
             <p className="text-sm sm:text-base text-(--ink) font-light italic leading-relaxed">
-              &ldquo;Discipline in the gym breeds discipline in front of the screen. Consistency is the
-              ultimate compiler of results, whether you&apos;re loading plates or writing script
-              operations.&rdquo;
+              &ldquo;Discipline in the gym becomes discipline in everyday life. Consistency is the only
+              real formula for results — one rep, one habit, one day at a time.&rdquo;
             </p>
           </div>
           <div className="w-full md:w-auto shrink-0 rounded-xl bg-(--ink) text-(--bg) px-3 py-2.5 sm:px-4 sm:py-3 shadow-lg overflow-x-auto">
