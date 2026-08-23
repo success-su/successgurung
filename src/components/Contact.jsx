@@ -111,7 +111,6 @@ export default function Contact() {
               </div>
             </div>
           </Reveal>
-
           {/* Right: Form */}
           <Reveal
             as="div"
