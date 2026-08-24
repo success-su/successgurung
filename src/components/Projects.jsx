@@ -47,7 +47,7 @@ const projects = [
     summary: 'Tracks joint angles via webcam and grades each workout set\'s form automatically.',
     description:
       'A movement-tracking web app for trainers, PTs, and coaches — real-time webcam pose detection measures joint angles per rep, auto-detects reps, and grades each set A–F on depth, posture, and consistency, logging results per client over time.',
-    tags: ['React', 'Computer Vision', 'Supabase', 'Tailwind CSS'],
+    tags: ['React', 'MediaPipe (Computer Vision)', 'Supabase', 'Tailwind CSS'],
     github: 'https://github.com/ankitagrg/MoveMetric',
     demo: '#',
     image: movemetricHero,
