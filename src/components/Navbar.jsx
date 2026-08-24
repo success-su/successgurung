@@ -7,6 +7,7 @@ const navItems = [
   { label: 'About', id: 'about' },
   { label: 'Services', id: 'services' },
   { label: 'Projects', id: 'projects' },
+  // { label: 'Certifications', id: 'certifications' },
 ];
 
 function scrollToSection(id) {
