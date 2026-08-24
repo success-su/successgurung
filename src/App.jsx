@@ -4,6 +4,7 @@ import About from './components/About';
 import Services from './components/Services';
 import InteractiveTool from './components/InteractiveTool';
 import Projects from './components/Projects';
+// import Certifications from './components/Certifications';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 
@@ -18,6 +19,7 @@ function App() {
         <Services />
         <InteractiveTool />
         <Projects />
+        {/* <Certifications /> */}
         <Testimonials />
         <Contact />
       </main>
