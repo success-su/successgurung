@@ -71,20 +71,18 @@ export default function Contact() {
 
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
-                  <div
-                    className="w-10 h-10 rounded-xl border border-(--border) flex items-center justify-center text-(--ink) shrink-0"
-                    aria-hidden="true"
+                  <a
+                    href="mailto:successgrg.fit@gmail.com"
+                    className="w-10 h-10 rounded-xl border border-(--border) flex items-center justify-center text-(--ink) shrink-0 hover:opacity-70 transition-opacity"
+                    aria-label="Email successgrg.fit@gmail.com"
                   >
                     <Mail className="w-5 h-5" />
-                  </div>
+                  </a>
                   <div>
                     <h4 className="text-xs text-(--muted) uppercase tracking-widest font-mono">Email Direct</h4>
-                    <a
-                      href="mailto:successgrg.fit@gmail.com"
-                      className="text-sm text-(--ink-strong) hover:opacity-70 transition-opacity"
-                    >
+                    <span className="text-sm text-(--ink-strong)">
                       successgrg.fit@gmail.com
-                    </a>
+                    </span>
                   </div>
                 </div>
 
