@@ -156,7 +156,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full py-2.5 px-4 rounded-xl bg-(--bg)/60 border border-(--border) text-(--ink-strong) text-sm focus:outline-none focus:border-(--border-strong) transition-colors"
-                    placeholder="John Doe"
+                    placeholder="Sudip Mahat"
                     autoComplete="name"
                     required
                   />
@@ -173,7 +173,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleChange}
                     className="w-full py-2.5 px-4 rounded-xl bg-(--bg)/60 border border-(--border) text-(--ink-strong) text-sm focus:outline-none focus:border-(--border-strong) transition-colors"
-                    placeholder="john@example.com"
+                    placeholder="sudip@gmail.com"
                     autoComplete="email"
                     required
                   />
