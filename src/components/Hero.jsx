@@ -48,8 +48,14 @@ export default function Hero() {
 
         {/* Description */}
         <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-xl sm:max-w-2xl mx-auto mb-3 px-2 sm:px-0 leading-relaxed sm:leading-loose font-light">
-          Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
-          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong> and{' '}
+          <span
+            className="whitespace-nowrap inline-block"
+            style={{ fontSize: 'clamp(0.62rem, 3.6vw, 1.125rem)' }}
+          >
+            Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
+            <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong>
+          </span>{' '}
+          and{' '}
           <strong className="text-(--ink-strong) font-bold">Calisthenics Athlete</strong>, combining
           structured coaching with bodyweight mastery to help individuals build strength, improve
           fitness, and develop lasting discipline.
