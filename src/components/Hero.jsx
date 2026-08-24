@@ -54,7 +54,10 @@ export default function Hero() {
           structured coaching with bodyweight mastery to help individuals build strength, improve
           fitness, and develop lasting discipline.
         </p>
-        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-sm sm:text-base italic tracking-wide text-(--ink-strong) font-medium max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0">
+        <p
+          className="flex items-center justify-center whitespace-nowrap gap-x-1.5 sm:gap-x-2.5 italic tracking-normal sm:tracking-wide text-(--ink-strong) font-medium max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0"
+          style={{ fontSize: 'clamp(0.45rem, 2.4vw, 1rem)' }}
+        >
           <span>Train with purpose.</span>
           <span className="text-(--muted) not-italic" aria-hidden="true">&middot;</span>
           <span>Stay consistent.</span>
@@ -66,7 +69,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
           <button
             onClick={() => scrollToSection('contact')}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-(--ink) text-(--bg) hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-(--ink) text-(--bg) shadow-[0_8px_20px_-8px_var(--shadow)] hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
           >
             Start Your Journey
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -74,7 +77,7 @@ export default function Hero() {
 
           <button
             onClick={() => scrollToSection('services')}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold border border-(--border-strong) bg-(--surface)/50 hover:bg-(--surface) text-(--ink-strong) hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-auto px-5 py-2.5 rounded-lg text-sm font-semibold border border-(--border-strong) bg-(--surface)/50 shadow-[0_8px_20px_-8px_var(--shadow)] hover:bg-(--surface) text-(--ink-strong) hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
           >
             Explore My Programs
           </button>
