@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useLayoutEffect, useRef } from 'react';
 import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import Reveal from './Reveal';
 
@@ -37,9 +37,25 @@ const testimonials = [
 
 export default function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [minHeight, setMinHeight] = useState(0);
+  const measureRef = useRef(null);
 
   const goTo = useCallback((i) => {
     setIndex((i + testimonials.length) % testimonials.length);
+  }, []);
+
+  // Reserve enough height for the tallest quote so switching testimonials
+  // doesn't shift the layout below the section.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const container = measureRef.current;
+      if (!container) return;
+      const heights = Array.from(container.children).map((el) => el.offsetHeight);
+      setMinHeight(Math.max(...heights, 0));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
   }, []);
 
   const current = testimonials[index];
@@ -61,7 +77,33 @@ export default function Testimonials() {
         >
           <Quote className="absolute top-8 right-8 w-12 h-12 stroke-[1.5] text-(--border-strong)" aria-hidden="true" />
 
-          <div aria-live="polite">
+          {/* Hidden clones used only to measure the tallest testimonial so the
+              visible card below never changes height when switching. */}
+          <div ref={measureRef} className="invisible h-0 overflow-hidden" aria-hidden="true">
+            {testimonials.map((t) => (
+              <div key={t.name}>
+                <div className="flex gap-1 mb-6">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-base sm:text-lg italic mb-8 leading-relaxed font-light max-w-2xl">
+                  &ldquo;{t.quote}&rdquo;
+                </p>
+                <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-(--border)">
+                  <div>
+                    <h4 className="text-sm font-semibold">{t.name}</h4>
+                    <p className="text-xs">{t.role}</p>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-(--border)">
+                    {t.achievement}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div aria-live="polite" style={minHeight ? { minHeight } : undefined}>
             <div className="flex gap-1 text-(--ink) mb-6" aria-label={`${current.rating} out of 5 stars`}>
               {Array.from({ length: current.rating }).map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-current" aria-hidden="true" />
