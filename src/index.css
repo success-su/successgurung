@@ -126,7 +126,12 @@ body {
 .glass-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
+  box-shadow: 0 16px 36px -20px var(--shadow);
 }
+
+/* Logo artwork is black-on-white: blend it into either theme */
+.brand-logo { mix-blend-mode: multiply; }
+:root:not(.light) .brand-logo { filter: invert(1); mix-blend-mode: screen; }
 
 .glass-panel {
   background: color-mix(in srgb, var(--surface) 55%, transparent);

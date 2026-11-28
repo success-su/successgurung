@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center justify-center pt-32 pb-20 bg-grid-pattern"
+      className="relative flex items-center justify-center pt-32 sm:pt-40 pb-20 bg-grid-pattern"
     >
       <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
         {/* Badge */}
@@ -47,23 +47,14 @@ export default function Hero() {
         </h1>
 
         {/* Description */}
-        <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-xl sm:max-w-2xl mx-auto mb-3 px-2 sm:px-0 leading-relaxed sm:leading-loose font-light">
-          <span
-            className="whitespace-nowrap inline-block"
-            style={{ fontSize: 'clamp(0.62rem, 3.6vw, 1.125rem)' }}
-          >
-            Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
-            <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong>
-          </span>{' '}
-          and{' '}
+        <p className="text-base sm:text-lg md:text-xl text-(--muted) max-w-2xl mx-auto mb-4 leading-relaxed font-light text-pretty">
+          Hi, I&apos;m <strong className="text-(--ink-strong) font-bold">Success Gurung</strong>, a{' '}
+          <strong className="text-(--ink-strong) font-bold">Certified Fitness Trainer</strong> and{' '}
           <strong className="text-(--ink-strong) font-bold">Calisthenics Athlete</strong>, combining
           structured coaching with bodyweight mastery to help individuals build strength, improve
           fitness, and develop lasting discipline.
         </p>
-        <p
-          className="flex items-center justify-center whitespace-nowrap gap-x-1.5 sm:gap-x-2.5 italic tracking-normal sm:tracking-wide text-(--ink-strong) font-medium max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 px-2 sm:px-0"
-          style={{ fontSize: 'clamp(0.45rem, 2.4vw, 1rem)' }}
-        >
+        <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 italic text-sm sm:text-base text-(--ink-strong) font-medium max-w-2xl mx-auto mb-10">
           <span>Train with purpose.</span>
           <span className="text-(--muted) not-italic" aria-hidden="true">&middot;</span>
           <span>Stay consistent.</span>
@@ -72,10 +63,10 @@ export default function Hero() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-16 max-w-xs sm:max-w-none mx-auto">
           <button
             onClick={() => scrollToSection('contact')}
-            className="w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-(--ink) text-(--bg) shadow-[0_8px_20px_-8px_var(--shadow)] hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-semibold bg-(--ink) text-(--bg) shadow-[0_8px_20px_-8px_var(--shadow)] hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
           >
             Start Your Journey
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
@@ -83,7 +74,7 @@ export default function Hero() {
 
           <button
             onClick={() => scrollToSection('services')}
-            className="w-auto px-5 py-2.5 rounded-lg text-sm font-semibold border border-(--border-strong) bg-(--surface)/50 shadow-[0_8px_20px_-8px_var(--shadow)] hover:bg-(--surface) text-(--ink-strong) hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-lg text-sm font-semibold border border-(--border-strong) bg-(--surface)/50 shadow-[0_8px_20px_-8px_var(--shadow)] hover:bg-(--surface) text-(--ink-strong) hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
           >
             Explore My Programs
           </button>

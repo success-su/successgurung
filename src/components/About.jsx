@@ -26,12 +26,12 @@ const factCards = [
 
 export default function About() {
   return (
-    <section id="about" className="py-20 relative">
+    <section id="about" className="py-20 sm:py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">My Story</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">My Story</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">
             Strength Meets Discipline
           </p>
         </Reveal>

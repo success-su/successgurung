@@ -19,6 +19,17 @@ import flexLog3 from '../assets/Flexlog_3.png';
 // Placeholder case studies — swap title/description/tags/links/thumbnail for real work.
 const projects = [
   {
+    title: 'MoveMetric',
+    summary: 'Tracks joint angles via webcam and grades each workout set\'s form automatically.',
+    description:
+      'A movement-tracking web app for trainers, PTs, and coaches — real-time webcam pose detection measures joint angles per rep, auto-detects reps, and grades each set A–F on depth, posture, and consistency, logging results per client over time.',
+    tags: ['React', 'MediaPipe (Computer Vision)', 'Supabase', 'Tailwind CSS'],
+    github: 'https://github.com/ankitagrg/MoveMetric',
+    demo: '#',
+    image: movemetricHero,
+    gallery: [movemetricHero, movemetricHowItWorks, movemetric3, movemetric4],
+  },
+  {
     title: 'BodyMetric: BMI & WHR Calculator',
     summary: 'Calculates Body Mass Index and Waist-to-Hip Ratio with animated gauge results instantly.',
     description:
@@ -42,17 +53,7 @@ const projects = [
     gallery: [flexLog1, flexLog2, flexLog3],
     portrait: true,
   },
-  {
-    title: 'MoveMetric',
-    summary: 'Tracks joint angles via webcam and grades each workout set\'s form automatically.',
-    description:
-      'A movement-tracking web app for trainers, PTs, and coaches — real-time webcam pose detection measures joint angles per rep, auto-detects reps, and grades each set A–F on depth, posture, and consistency, logging results per client over time.',
-    tags: ['React', 'MediaPipe (Computer Vision)', 'Supabase', 'Tailwind CSS'],
-    github: 'https://github.com/ankitagrg/MoveMetric',
-    demo: '#',
-    image: movemetricHero,
-    gallery: [movemetricHero, movemetricHowItWorks, movemetric3, movemetric4],
-  },
+  
 
 ];
 
@@ -231,11 +232,11 @@ export default function Projects() {
   const [activeProject, setActiveProject] = useState(null);
 
   return (
-    <section id="projects" className="py-20 border-t border-(--border) relative">
+    <section id="projects" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">My Portfolio</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">Projects & Case Studies</p>
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">My Portfolio</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">Projects & Case Studies</p>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

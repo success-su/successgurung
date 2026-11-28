@@ -64,11 +64,11 @@ function ServiceRow({ service, index, delay }) {
 
 export default function Services() {
   return (
-    <section id="services" className="py-20 border-t border-(--border) relative">
+    <section id="services" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">My Services</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">How I Can Help You</p>
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">My Services</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">How I Can Help You</p>
         </Reveal>
 
         {/* Content List */}

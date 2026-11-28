@@ -90,11 +90,11 @@ export default function InteractiveTool() {
   };
 
   return (
-    <section id="calculator" className="py-20 border-t border-(--border) relative">
+    <section id="calculator" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-5xl mx-auto px-6 relative z-10">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">Fitness + IT Mashup</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">Nutrition & Macro Calculator</p>
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">Fitness + IT Mashup</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">Nutrition & Macro Calculator</p>
           <p className="text-(--muted) font-light mt-3 text-sm">
             An interactive tool that compiles body metrics into a structured nutrition target. Try it out.
           </p>

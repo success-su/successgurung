@@ -50,11 +50,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 border-t border-(--border) relative">
+    <section id="contact" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">Get In Touch</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">Let&apos;s Work Together</p>
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">Get In Touch</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">Let&apos;s Work Together</p>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

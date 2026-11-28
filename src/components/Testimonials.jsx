@@ -12,7 +12,7 @@ const testimonials = [
     rating: 5,
   },
   {
-    name: 'Indra Thakuri',
+    name: 'Indra Bahadur Thakuri',
     achievement: 'Healthy Weight Gain',
     quote:
       "I'd struggled for years to put on weight the healthy way. Success built me a structured strength and nutrition plan that actually worked — steady, consistent gains without the bloated, sluggish feeling I used to get from just eating more.",
@@ -61,11 +61,11 @@ export default function Testimonials() {
   const current = testimonials[index];
 
   return (
-    <section id="testimonials" className="py-20 border-t border-(--border) relative">
+    <section id="testimonials" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-4xl mx-auto px-6">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">Testimonials</h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">What People Say</p>
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">Testimonials</h2>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">What People Say</p>
         </Reveal>
 
         <Reveal

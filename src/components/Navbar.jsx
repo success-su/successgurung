@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import logo from '../assets/sg_logo.png';
 
 const navItems = [
   { label: 'Home', id: 'home' },
@@ -63,7 +64,15 @@ export default function Navbar() {
           : 'py-6 bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-end">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        <button
+          onClick={() => handleNavClick('home')}
+          className="flex items-center cursor-pointer"
+          aria-label="Success Gurung — back to top"
+        >
+          <img src={logo} alt="" className="brand-logo w-10 h-10 object-contain" />
+        </button>
+
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-6">
           <ul className="flex items-center gap-1">

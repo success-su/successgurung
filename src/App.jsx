@@ -24,12 +24,10 @@ function App() {
         <Contact />
       </main>
 
-      <footer className="py-12 border-t border-(--border) bg-(--bg) relative z-10">
-        <div className="max-w-6xl mx-auto px-6 text-center mt-6 pt-6 border-t border-(--border)">
-          <p className="text-[10px] text-(--muted) uppercase tracking-widest font-mono">
-            &copy; {new Date().getFullYear()} Success Gurung. All rights reserved.
-          </p>
-        </div>
+      <footer className="border-t border-(--border) bg-(--bg) relative z-10">
+        <p className="max-w-6xl mx-auto px-6 py-8 text-[10px] text-(--muted) uppercase tracking-widest font-mono text-center">
+          &copy; {new Date().getFullYear()} Success Gurung. All rights reserved.
+        </p>
       </footer>
     </div>
   );

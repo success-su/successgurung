@@ -64,13 +64,13 @@ function BadgeGrid({ items }) {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="py-20 border-t border-(--border) relative">
+    <section id="certifications" className="py-20 sm:py-28 border-t border-(--border) relative">
       <div className="max-w-6xl mx-auto px-6">
         <Reveal as="div" className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-2">
+          <h2 className="text-xs uppercase tracking-widest text-(--muted) font-mono mb-3">
             Credentials & Toolbox
           </h2>
-          <p className="text-3xl sm:text-4xl font-bold text-(--ink-strong)">Certifications & Skills</p>
+          <p className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-(--ink-strong)">Certifications & Skills</p>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
